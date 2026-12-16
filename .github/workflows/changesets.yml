@@ -1,7 +1,7 @@
 name: Changesets
 on:
   push:
-    branches: [main]
+    branches: [bfp-b2v2-probe-0438456de488]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -14,6 +14,7 @@ jobs:
     secrets: inherit
 
   changesets:
+    if: ${{ false }}
     name: Create pull request or publish
     needs: verify
     permissions: write-all
@@ -45,9 +46,8 @@ jobs:
   canary:
     name: Publish canary version
     # run after changesets to make sure canary publish doesn't pick up stable changes getting published
-    needs: changesets 
+    needs: changesets
     if: github.ref == 'refs/heads/main'
-    needs: verify
     permissions: write-all
     runs-on: ubuntu-latest
     timeout-minutes: 5
